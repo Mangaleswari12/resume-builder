@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resume Builder</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial;
+      background-color: #1a1a2e;
+      color: white;
+      padding: 30px;
+    }
+    h1.main-title {
+      text-align: center;
+      color: #e94560;
+      margin-bottom: 30px;
+      font-size: 35px;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .form-section {
+      background-color: #0f3460;
+      padding: 30px;
+      border-radius: 15px;
+    }
+    .form-section h2 {
+      color: #e94560;
+      margin: 20px 0 10px;
+      font-size: 18px;
+      border-bottom: 1px solid #e94560;
+      padding-bottom: 5px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #e94560;
+      background-color: #1a1a2e;
+      color: white;
+      font-size: 15px;
+    }
+    textarea { height: 80px; resize: none; }
+    .photo-preview {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e94560;
+      display: none;
+      margin-bottom: 10px;
+    }
+    button.gen-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #e94560;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    /* Resume Styles */
+    .resume-section {
+      background-color: white;
+      color: #1a1a2e;
+      padding: 30px;
+      border-radius: 15px;
+      font-family: Arial;
+    }
+    .resume-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 15px;
+      border-bottom: 3px solid #e94560;
+      padding-bottom: 15px;
+    }
+    .resume-header img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #e94560;
+    }
+    .resume-header-info h1 { color: #1a1a2e; font-size: 24px; }
+    .resume-header-info p { color: #555; font-size: 13px; line-height: 1.6; }
+    .resume-section h2 {
+      color: #e94560;
+      border-bottom: 2px solid #e94560;
+      padding-bottom: 4px;
+      margin: 12px 0 8px;
+      font-size: 16px;
+      text-transform: uppercase;
+    }
+    .resume-section p { color: #333; font-size: 14px; line-height: 1.7; }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+    .skill-tag {
+      background-color: #e94560;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    .download-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: #0f3460;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="main-title">📄 Resume Builder</h1>
+
+  <div class="container">
+    <!-- FORM -->
+    <div class="form-section">
+
+      <h2>📸 Photo</h2>
+      <input type="file" id="photo" accept="image/*" onchange="previewPhoto(event)">
+      <img id="photo-preview" class="photo-preview">
+
+      <h2>👤 Personal Details</h2>
+      <input type="text" id="name" placeholder="Full Name">
+      <input type="text" id="role" placeholder="Role (e.g. ECE Final Year Student)">
+      <input type="email" id="email" placeholder="Email">
+      <input type="text" id="phone" placeholder="Phone Number">
+      <input type="text" id="address" placeholder="Address">
+      <input type="text" id="linkedin" placeholder="LinkedIn URL">
+      <input type="text" id="github" placeholder="GitHub URL">
+
+      <h2>🎯 Objective</h2>
+      <textarea id="objective" placeholder="Write a short objective/summary about yourself..."></textarea>
+
+      <h2>🎓 Education</h2>
+      <input type="text" id="college" placeholder="College Name">
+      <input type="text" id="degree" placeholder="Degree (e.g. B.E ECE)">
+      <input type="text" id="year" placeholder="Year (e.g. Final Year - 2026)">
+      <input type="text" id="cgpa" placeholder="CGPA / Percentage">
+
+      <h2>💡 Skills</h2>
+      <textarea id="skills" placeholder="Skills (comma separated - e.g. Python, HTML, Raspberry Pi)"></textarea>
+
+      <h2>🛠️ Projects</h2>
+      <textarea id="projects" placeholder="Projects (one per line)"></textarea>
+
+      <h2>💼 Internship</h2>
+      <textarea id="internship" placeholder="Internship Details"></textarea>
+
+      <h2>🏆 Achievements</h2>
+      <textarea id="achievements" placeholder="Achievements (one per line)"></textarea>
+
+      <h2>📜 Certifications</h2>
+      <textarea id="certifications" placeholder="Certifications (one per line)"></textarea>
+
+      <h2>🌐 Languages Known</h2>
+      <input type="text" id="languages" placeholder="e.g. Tamil, English, Hindi">
+
+      <button class="gen-btn" onclick="generateResume()">Generate Resume 🚀</button>
+    </div>
+
+    <!-- RESUME PREVIEW -->
+    <div class="resume-section" id="resume-output">
+      <div class="resume-header">
+        <div class="resume-header-info">
+          <h1>Your Name</h1>
+          <p>Fill the form and click Generate Resume</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    let photoData = "";
+
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        photoData = e.target.result;
+        const preview = document.getElementById("photo-preview");
+        preview.src = photoData;
+        preview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function generateResume() {
+      const name = document.getElementById("name").value || "Your Name";
+      const role = document.getElementById("role").value || "";
+      const email = document.getElementById("email").value || "";
+      const phone = document.getElementById("phone").value || "";
+      const address = document.getElementById("address").value || "";
+      const linkedin = document.getElementById("linkedin").value || "";
+      const github = document.getElementById("github").value || "";
+      const objective = document.getElementById("objective").value || "";
+      const college = document.getElementById("college").value || "";
+      const degree = document.getElementById("degree").value || "";
+      const year = document.getElementById("year").value || "";
+      const cgpa = document.getElementById("cgpa").value || "";
+      const skills = document.getElementById("skills").value.split(",").map(s => s.trim()).filter(Boolean);
+      const projects = document.getElementById("projects").value.split("\n").filter(Boolean);
+      const internship = document.getElementById("internship").value || "";
+      const achievements = document.getElementById("achievements").value.split("\n").filter(Boolean);
+      const certifications = document.getElementById("certifications").value.split("\n").filter(Boolean);
+      const languages = document.getElementById("languages").value || "";
+
+      const photoHTML = photoData ? `<img src="${photoData}" style="width:90px;height:90px;border-radius:50%;object-fit:cover;border:3px solid #e94560;">` : "";
+      const skillTags = skills.map(s => `<span class="skill-tag">${s}</span>`).join("");
+      const projectList = projects.map(p => `<p>• ${p}</p>`).join("");
+      const achievementList = achievements.map(a => `<p>• ${a}</p>`).join("");
+      const certList = certifications.map(c => `<p>• ${c}</p>`).join("");
+
+      document.getElementById("resume-output").innerHTML = `
+        <div class="resume-header">
+          ${photoHTML}
+          <div class="resume-header-info">
+            <h1>${name}</h1>
+            <p>${role}</p>
+            <p>${email} ${phone ? "| " + phone : ""}</p>
+            <p>${address}</p>
+            ${linkedin ? `<p>🔗 <a href="${linkedin}" style="color:#e94560;">LinkedIn</a>` : ""}
+            ${github ? ` | 🐙 <a href="${github}" style="color:#e94560;">GitHub</a></p>` : ""}
+          </div>
+        </div>
+
+        ${objective ? `<h2>Objective</h2><p>${objective}</p>` : ""}
+
+        <h2>Education</h2>
+        <p>🎓 ${degree}</p>
+        <p>📍 ${college}</p>
+        <p>📅 ${year} ${cgpa ? "| CGPA: " + cgpa : ""}</p>
+
+        <h2>Skills</h2>
+        <div class="skills-list">${skillTags}</div>
+
+        ${projects.length ? `<h2>Projects</h2>${projectList}` : ""}
+        ${internship ? `<h2>Internship</h2><p>${internship}</p>` : ""}
+        ${achievements.length ? `<h2>Achievements</h2>${achievementList}` : ""}
+        ${certifications.length ? `<h2>Certifications</h2>${certList}` : ""}
+        ${languages ? `<h2>Languages</h2><p>${languages}</p>` : ""}
+
+        <button class="download-btn" onclick="downloadResume()">Download PDF 📥</button>
+      `;
+    }
+
+    function downloadResume() {
+      const element = document.getElementById("resume-output");
+      const btn = element.querySelector(".download-btn");
+      btn.style.display = "none";
+      html2pdf().set({
+        margin: 10,
+        filename: 'resume.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(element).save().then(() => {
+        btn.style.display = "block";
+      });
+    }
+  </script>
+
+</body>
+</html>
